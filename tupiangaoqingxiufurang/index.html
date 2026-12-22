@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图片高清修复_老照片修复上色_AI图片放大</title>
+<meta name="description" content="图片高清修复品牌官网，提供老照片修复、人像高清增强、无损放大与上色服务，AI智能处理，细节自然，一键提升画面清晰度。">
+<meta name="keywords" content="图片高清修复,老照片修复,照片上色,AI图片放大,画质增强,人像修复">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="图片高清修复_老照片修复上色_AI图片放大">
+<meta property="og:description" content="图片高清修复官网，专注于老照片修复、人像高清增强、无损放大与上色，让每一张旧影像重新清晰呈现。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --primary:#2456d6;
+  --primary-dark:#173a96;
+  --primary-light:#e8efff;
+  --accent:#f08a24;
+  --accent-light:#fff3e3;
+  --ink:#101a2e;
+  --text:#35405a;
+  --muted:#6c7890;
+  --line:#dde4f0;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(20,38,86,.10);
+  --shadow-lg:0 18px 50px rgba(20,38,86,.16);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--primary);color:#fff}
+h1,h2,h3,h4{color:var(--ink);line-height:1.35;margin:0 0 .7em}
+p{margin:0 0 1em}
+.wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.6rem 1rem;z-index:999;border-radius:8px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.65rem;font-weight:800;font-size:1.15rem;color:var(--ink);letter-spacing:.3px}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--primary),#5b8def 60%,var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(36,86,214,.35);
+}
+.nav-toggle{
+  display:none;background:var(--primary-light);border:1px solid var(--line);
+  color:var(--primary-dark);width:44px;height:42px;border-radius:11px;
+  font-size:1.25rem;cursor:pointer;line-height:1;
+}
+nav#primary-nav ul{
+  list-style:none;display:flex;gap:.3rem;margin:0;padding:0;flex-wrap:wrap;align-items:center;
+}
+nav#primary-nav a{
+  display:block;padding:.5rem .85rem;border-radius:9px;color:var(--ink);
+  font-size:.94rem;font-weight:600;transition:background .2s,color .2s;
+}
+nav#primary-nav a:hover,nav#primary-nav a:focus-visible{background:var(--primary-light);color:var(--primary-dark);text-decoration:none}
+.nav-cta{
+  background:var(--primary);color:#fff !important;border-radius:9px;
+}
+.nav-cta:hover{background:var(--primary-dark) !important;color:#fff !important}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#eef3ff 0%,#f8f5ff 45%,#fff6ec 100%);
+  padding:3.4rem 0 3rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(36,86,214,.16),transparent 68%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;position:relative;z-index:1}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;background:var(--accent-light);
+  color:#9a5310;border:1px solid #ffd9ad;padding:.32rem .85rem;border-radius:999px;
+  font-size:.82rem;font-weight:700;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.85rem,4.2vw,3rem);letter-spacing:-.5px;margin-bottom:.8rem}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero-lead{font-size:1.06rem;color:var(--text);max-width:38rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0 1.1rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border:0;cursor:pointer;
+  padding:.78rem 1.5rem;border-radius:11px;font-size:.98rem;font-weight:700;
+  background:var(--primary);color:#fff;transition:transform .18s,box-shadow .18s,background .18s;
+  box-shadow:0 8px 20px rgba(36,86,214,.28);font-family:inherit;
+}
+.btn:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 12px 26px rgba(36,86,214,.34);text-decoration:none;color:#fff}
+.btn.ghost{background:#fff;color:var(--primary-dark);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--primary-light);box-shadow:none;transform:translateY(-2px)}
+.hero-figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid #fff}
+.hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-tag{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(16,26,46,.82);color:#fff;
+  padding:.4rem .8rem;border-radius:10px;font-size:.82rem;font-weight:600;backdrop-filter:blur(4px);
+}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem;max-width:420px}
+.stat{background:rgba(255,255,255,.72);border:1px solid #e3e9f7;border-radius:13px;padding:.75rem .9rem}
+.stat b{display:block;font-size:1.32rem;color:var(--primary-dark);line-height:1.2}
+.stat span{font-size:.8rem;color:var(--muted)}
+
+/* sections */
+section{padding:3.2rem 0}
+.sec-head{max-width:46rem;margin-bottom:1.8rem}
+.eyebrow{font-size:.82rem;font-weight:800;letter-spacing:1.4px;color:var(--primary);text-transform:uppercase;margin-bottom:.35rem}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2.05rem)}
+.sec-head p{color:var(--muted);margin-bottom:0}
+
+/* features grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 4px 16px rgba(20,38,86,.05);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c6d5f5}
+.card h3{font-size:1.08rem;margin-bottom:.5rem}
+.card p{font-size:.93rem;color:var(--muted);margin-bottom:0}
+.card-icon{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;
+  background:var(--primary-light);color:var(--primary-dark);margin-bottom:.85rem;
+}
+.card-icon.orange{background:var(--accent-light);color:#a85a09}
+
+/* filter + search */
+.tools{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1.3rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.tab{
+  border:1px solid var(--line);background:#fff;color:var(--text);border-radius:999px;
+  padding:.42rem 1rem;font-size:.88rem;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.tab:hover{background:var(--primary-light);border-color:#c6d5f5}
+.tab[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box input{
+  width:15rem;max-width:60vw;padding:.6rem .9rem .6rem 2.3rem;border-radius:11px;
+  border:1px solid var(--line);background:#fff;font-size:.92rem;font-family:inherit;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(36,86,214,.14)}
+.search-box::before{content:"🔍";position:absolute;left:.75rem;font-size:.85rem;opacity:.6}
+.filter-note{font-size:.86rem;color:var(--muted);margin:.2rem 0 0}
+
+/* case cards */
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.case{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 4px 16px rgba(20,38,86,.05);transition:transform .22s,box-shadow .22s;
+  display:flex;flex-direction:column;
+}
+.case:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.case img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.case-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.case-tag{
+  align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.4px;
+  background:var(--primary-light);color:var(--primary-dark);padding:.2rem .6rem;border-radius:6px;
+}
+.case h3{font-size:1.02rem;margin:0}
+.case p{font-size:.9rem;color:var(--muted);margin:0;flex:1}
+.case-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.65rem;border-top:1px dashed var(--line)}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;background:transparent;border:1px solid var(--line);
+  border-radius:999px;padding:.28rem .7rem;font-size:.83rem;font-weight:700;color:var(--text);
+  cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.like-btn:hover{border-color:#c6d5f5;background:var(--primary-light)}
+.like-btn.liked{background:#ffe9e4;border-color:#ffbeae;color:#c43d1f}
+.fav-btn{
+  background:transparent;border:0;font-size:1.05rem;cursor:pointer;color:var(--muted);
+  transition:transform .18s,color .18s;line-height:1;padding:.2rem;
+}
+.fav-btn:hover{transform:scale(1.18);color:var(--accent)}
+.fav-btn.faved{color:var(--accent)}
+.status-line{margin-top:.9rem;font-size:.9rem;color:var(--primary-dark);font-weight:600;min-height:1.4em}
+
+/* process */
+.process{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:step}
+.step{
+  position:relative;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.15rem 1.2rem;
+}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.55rem;font-weight:800;color:var(--primary);opacity:.35;display:block;line-height:1;
+  margin-bottom:.5rem;
+}
+.step h3{font-size:1rem;margin-bottom:.4rem}
+.step p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.4rem}
+.compare figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff}
+.compare img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.compare figcaption{padding:.7rem .95rem;font-size:.88rem;font-weight:700;color:var(--ink)}
+.compare figcaption small{display:block;font-weight:500;color:var(--muted);font-size:.82rem;margin-top:.15rem}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:13px;padding:.2rem 1.1rem;
+  transition:box-shadow .2s;overflow:hidden;
+}
+details[open]{box-shadow:var(--shadow);border-color:#c6d5f5}
+summary{
+  cursor:pointer;font-weight:700;padding:.95rem 0;color:var(--ink);font-size:.98rem;
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--primary);font-weight:800;font-size:1.1rem;transition:transform .2s}
+details[open] summary::after{content:"－"}
+details p{font-size:.93rem;color:var(--muted);margin:0 0 1rem}
+
+/* subscribe / stats band */
+.band{
+  background:linear-gradient(135deg,var(--primary-dark),var(--primary) 55%,#4a7cf0);
+  color:#fff;border-radius:22px;padding:2.4rem 1.9rem;box-shadow:var(--shadow-lg);
+}
+.band h2{color:#fff;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.band p{color:rgba(255,255,255,.86);max-width:44rem}
+.band-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center}
+.band-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.band-stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:13px;padding:.9rem}
+.band-stat b{display:block;font-size:1.5rem;line-height:1.2}
+.band-stat span{font-size:.8rem;color:rgba(255,255,255,.82)}
+.band .btn{background:#fff;color:var(--primary-dark);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.band .btn:hover{background:var(--accent-light);color:#8f4a08}
+
+/* footer */
+.site-footer{background:#0e1730;color:#c3cde0;padding:2.8rem 0 1.2rem;margin-top:2.4rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.98rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+.site-footer a{color:#c3cde0;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.site-footer p{font-size:.9rem;color:#9aa7c0}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;color:#8b98b2;
+}
+
+/* floating bar */
+.float-bar{position:fixed;right:1rem;bottom:1rem;display:flex;flex-direction:column;gap:.55rem;z-index:90}
+.icon-btn{
+  width:46px;height:46px;border-radius:13px;border:1px solid var(--line);background:#fff;
+  color:var(--primary-dark);font-size:1.05rem;cursor:pointer;display:grid;place-items:center;
+  box-shadow:var(--shadow);transition:transform .18s,background .18s;font-family:inherit;
+}
+.icon-btn:hover{transform:translateY(-3px);background:var(--primary-light)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.72rem 1.25rem;border-radius:11px;font-size:.9rem;
+  font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:200;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(12,20,38,.55);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:300;padding:1rem;
+}
+.modal-mask.open{display:grid}
+.modal{
+  background:#fff;border-radius:18px;width:min(100%,460px);padding:1.6rem;box-shadow:var(--shadow-lg);
+  animation:pop .22s ease-out;
+}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin-bottom:.4rem;font-size:1.15rem}
+.modal p{font-size:.92rem;color:var(--muted)}
+.modal label{display:block;font-size:.86rem;font-weight:700;color:var(--ink);margin:.8rem 0 .3rem}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.62rem .8rem;
+  font-family:inherit;font-size:.92rem;color:var(--ink);background:#fbfcff;
+}
+.modal textarea{min-height:88px;resize:vertical}
+.modal input:focus,.modal textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(36,86,214,.14)}
+.modal-actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.2rem}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .grid-3,.case-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .band-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:grid;place-items:center}
+  nav#primary-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;box-shadow:var(--shadow);
+  }
+  nav#primary-nav.open{max-height:420px}
+  nav#primary-nav ul{flex-direction:column;align-items:stretch;padding:.6rem .9rem 1rem;gap:.15rem}
+  nav#primary-nav a{padding:.75rem .9rem}
+  .header-inner{position:relative}
+  section{padding:2.4rem 0}
+  .grid-3,.grid-2,.case-grid,.steps,.grid-4,.compare{grid-template-columns:1fr}
+  .hero{padding:2.4rem 0 2.2rem}
+  .hero-stats{max-width:none}
+  .footer-grid{grid-template-columns:1fr}
+  .float-bar{right:.7rem;bottom:.7rem}
+  .tools{flex-direction:column;align-items:stretch}
+  .search-box input{width:100%;max-width:none}
+}
+@media (max-width:480px){
+  html{font-size:.96rem}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .band{padding:1.7rem 1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="图片高清修复首页">
+      <span class="logo-mark" aria-hidden="true">修</span>
+      <span>图片高清修复</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primary-nav" aria-label="展开导航菜单">☰</button>
+    <nav id="primary-nav" aria-label="主导航">
+      <ul>
+        <li><a href="#capability">修复能力</a></li>
+        <li><a href="#cases">修复案例</a></li>
+        <li><a href="#process">修复流程</a></li>
+        <li><a href="#compare">画质对比</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="nav-cta" href="#contact">预约修复</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">AI 影像重建 · 12 道细节校验</span>
+        <h1>图片高清修复，让每一张旧影像重新清晰<em>绽放</em></h1>
+        <p class="hero-lead">从划痕斑驳的老照片，到虚焦模糊的手机截图，图片高清修复以深度学习模型重建纹理、还原肤色、去除噪点，在保留真实感的前提下完成人像增强、无损放大与自然上色。一次上传，几分钟内拿到可打印、可分享的高清成片。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">立即预约修复</a>
+          <a class="btn ghost" href="#cases">查看修复案例</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>8K</b><span>最大输出分辨率</span></div>
+          <div class="stat"><b>60万+</b><span>累计修复影像</span></div>
+          <div class="stat"><b>3 分钟</b><span>平均处理时长</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=70" alt="经过图片高清修复处理的人像照片，面部细节清晰自然" loading="eager" width="1000" height="750">
+        <figcaption class="hero-tag">人像高清修复 · 肤色与发丝细节还原</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="capability">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Core Capability</p>
+        <h2>六大图片高清修复能力，覆盖老照片到现代摄影</h2>
+        <p>我们不做简单的锐化滤镜，而是按影像病症对症处理：先识别损伤类型，再匹配修复模型，最后人工复核关键细节，让清晰度提升与真实感并存。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🖼️</div>
+          <h3>老照片修复</h3>
+          <p>针对折痕、霉斑、水渍、缺角与大面积褪色，逐层填补并重建原始纹理，还原人物五官、衣物褶皱与老建筑墙面细节。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon orange" aria-hidden="true">🎨</div>
+          <h3>黑白照片上色</h3>
+          <p>依据年代、服饰与场景推断合理色彩，肤色、天空、植被分区着色，避免塑料感，上色结果可单独导出便于二次调整。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🔍</div>
+          <h3>无损放大</h3>
+          <p>支持 2 倍至 8 倍超分辨率放大，边缘保持锐利、文字与花纹不糊成一片，适合冲洗大幅面照片或制作纪念画册。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon orange" aria-hidden="true">👤</div>
+          <h3>人像高清增强</h3>
+          <p>专门优化面部区域，修复模糊的眼睛、牙齿与发丝，平滑皮肤噪点同时保留皮肤质感，让证件照与合影更耐看。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">✂️</div>
+          <h3>去噪与去模糊</h3>
+          <p>解决高感光噪点、压缩块、运动模糊与镜头污渍，让夜景与室内抓拍照片重新获得可用的清晰层次。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon orange" aria-hidden="true">🧩</div>
+          <h3>破损补全与拼接</h3>
+          <p>针对撕裂、烧蚀与缺失区域进行内容补全，配合多张碎片扫描件智能对齐拼接，尽量恢复照片完整构图。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Repair Cases</p>
+        <h2>真实场景下的图片高清修复案例库</h2>
+        <p>按类型筛选或直接搜索，查看不同照片在修复前后的细节变化。每个案例均标注处理要点与输出规格，方便评估是否匹配你的需求。</p>
+      </div>
+      <div class="tools reveal">
+        <div class="tabs" role="group" aria-label="案例类型筛选">
+          <button class="tab" data-filter="all" aria-pressed="true">全部案例</button>
+          <button class="tab" data-filter="old" aria-pressed="false">老照片</button>
+          <button class="tab" data-filter="portrait" aria-pressed="false">人像</button>
+          <button class="tab" data-filter="product" aria-pressed="false">商品图</button>
+          <button class="tab" data-filter="color" aria-pressed="false">上色</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="caseSearch" placeholder="搜索案例，如 合影、上色" aria-label="搜索修复案例">
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" role="status" aria-live="polite">共 6 个案例，当前显示全部。</p>
+
+      <div class="case-grid" id="caseGrid" style="margin-top:1rem">
+        <article class="case" data-cat="old" data-keywords="老照片 折痕 全家福 黑白">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="年代久远的老照片经图片高清修复后山景细节重新清晰" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">老照片</span>
+            <h3>三代全家福修复</h3>
+            <p>原片严重泛黄并带有对角线折痕，修复后去除霉斑、补全人物轮廓，输出 6000×4000 像素可用于冲印。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-base="128" aria-pressed="false">👍 <span>128</span></button>
+              <button class="fav-btn" aria-label="收藏此案例" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="portrait" data-keywords="人像 虚焦 证件照 高清">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=70" alt="虚焦人像照片经图片高清修复后眼睛与发丝清晰呈现" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">人像</span>
+            <h3>虚焦证件照增强</h3>
+            <p>低分辨率扫描件放大后边缘发虚，经人像模型重建五官细节，肤色自然、无明显锐化光晕。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-base="216" aria-pressed="false">👍 <span>216</span></button>
+              <button class="fav-btn" aria-label="收藏此案例" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="color" data-keywords="上色 黑白 街景 年代">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=70" alt="黑白街景照片经图片高清修复与上色后呈现自然色调" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">上色</span>
+            <h3>黑白街景上色</h3>
+            <p>为上世纪街巷照片还原砖墙、招牌与衣着颜色，天空过渡柔和，保留原有颗粒质感。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-base="174" aria-pressed="false">👍 <span>174</span></button>
+              <button class="fav-btn" aria-label="收藏此案例" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="product" data-keywords="商品图 噪点 电商 清晰">
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=700&q=70" alt="商品图片经图片高清修复后去掉噪点并提升金属质感" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">商品图</span>
+            <h3>电商主图去噪</h3>
+            <p>压缩过度的商品照片出现色块，修复后还原材质纹理与边缘锐度，适配详情页大图展示。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-base="93" aria-pressed="false">👍 <span>93</span></button>
+              <button class="fav-btn" aria-label="收藏此案例" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="old" data-keywords="老照片 破损 补全 建筑">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=70" alt="破损老照片经图片高清修复后建筑与环境细节被完整补全" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">老照片</span>
+            <h3>破损建筑照补全</h3>
+            <p>右下角缺失约四分之一画面，通过内容感知补全与局部纹理匹配恢复屋顶与树影轮廓。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-base="152" aria-pressed="false">👍 <span>152</span></button>
+              <button class="fav-btn" aria-label="收藏此案例" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case" data-cat="portrait" data-keywords="人像 夜景 噪点 放大">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=70" alt="夜景人像经图片高清修复后噪点减少且轮廓分明" loading="lazy" width="700" height="438">
+          <div class="case-body">
+            <span class="case-tag">人像</span>
+            <h3>夜景人像降噪放大</h3>
+            <p>高感噪点密集且人物略显模糊，降噪后放大两倍输出，背景灯光保留自然氛围。</p>
+            <div class="case-foot">
+              <button class="like-btn" data-base="187" aria-pressed="false">👍 <span>187</span></button>
+              <button class="fav-btn" aria-label="收藏此案例" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="status-line" id="favStatus" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Workflow</p>
+        <h2>四步完成图片高清修复，全程可视化</h2>
+        <p>从上传到交付，每一步都保留原始文件，不做覆盖式修改，你可以随时对比调整前后的效果。</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>上传与诊断</h3>
+          <p>支持 JPG、PNG、TIFF 与扫描件，系统自动识别分辨率、噪点等级与损伤类型，给出修复建议。</p>
+        </div>
+        <div class="step reveal">
+          <h3>模型匹配</h3>
+          <p>按人像、风景、商品、文献等类别选择对应重建模型，上色与放大可叠加处理。</p>
+        </div>
+        <div class="step reveal">
+          <h3>细节复核</h3>
+          <p>由修图师检查五官、文字与边缘线条，必要时进行局部手工修补，避免算法过度生成。</p>
+        </div>
+        <div class="step reveal">
+          <h3>输出交付</h3>
+          <p>提供修复前后对照图与原规格高清文件，支持多种尺寸与格式导出，用于冲印或线上展示。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Quality Compare</p>
+        <h2>修复前后对比：清晰度提升看得见</h2>
+        <p>以下对比展示了同一张低分辨率照片在图片高清修复前后的差异，重点关注面部轮廓、衣物纹理与背景层次。</p>
+      </div>
+      <div class="compare reveal">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=900&q=70" alt="图片高清修复前的人像照片，噪点较多且五官模糊" loading="lazy" width="900" height="675">
+          <figcaption>修复前<small>分辨率偏低，存在噪点与轻微虚焦</small></figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=70" alt="图片高清修复后的人像照片，面部与发丝细节清晰" loading="lazy" width="900" height="675">
+          <figcaption>修复后<small>轮廓锐利，肤色均匀，发丝分明</small></figcaption>
+        </figure>
+      </div>
+      <div class="grid-3" style="margin-top:1.6rem">
+        <article class="card reveal">
+          <h3>细节还原</h3>
+          <p>图片高清修复强调“可解释的细节”，不凭空创造五官特征，模型重建均参考邻域纹理与常见结构。</p>
+        </article>
+        <article class="card reveal">
+          <h3>色彩可信</h3>
+          <p>上色阶段参照年代服饰与场景光线，肤色、天空与植被分区处理，避免整体偏色或过度鲜艳。</p>
+        </article>
+        <article class="card reveal">
+          <h3>原始保留</h3>
+          <p>所有处理均基于副本进行，原始扫描文件完整留存，便于后续多次迭代与不同版本输出。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>关于图片高清修复的常见问题</h2>
+        <p>整理用户咨询最多的问题，帮助你判断是否适合进行修复，以及如何准备原图获得更好效果。</p>
+      </div>
+      <div class="faq-list">
+        <details class="reveal" open>
+          <summary>图片高清修复能处理多严重的破损照片？</summary>
+          <p>轻微划痕、折痕、水渍与褪色可以稳定修复；大面积缺失或纸张撕裂需要通过内容补全，效果取决于缺失区域是否包含关键人脸特征。建议提供尽可能完整的扫描件，分辨率越高，修复余地越大。</p>
+        </details>
+        <details class="reveal">
+          <summary>老照片上色后会不会失真？</summary>
+          <p>上色基于年代、服饰与环境线索推断，属于合理还原而非历史考据。你可以提供记忆中的颜色描述，我们会在肤色与衣物色系上优先遵循你的意见，并提供可单独关闭的上色图层文件。</p>
+        </details>
+        <details class="reveal">
+          <summary>图片高清修复支持哪些文件格式和最大尺寸？</summary>
+          <p>常见 JPG、PNG、TIFF、WEBP 与扫描件均可处理，单张原图建议不超过 100MB。输出最大支持 8K 级别分辨率，放大倍数可根据用途在 2 倍至 8 倍之间选择。</p>
+        </details>
+        <details class="reveal">
+          <summary>修复后的照片适合冲印吗？</summary>
+          <p>适合。我们会根据冲印尺寸输出对应的像素与色彩空间，并提供无损文件。若用于大幅面装裱，建议提前说明目标尺寸，以便安排更高的放大倍数与更细致的边缘复核。</p>
+        </details>
+        <details class="reveal">
+          <summary>处理过程需要多久？会泄露我的照片吗？</summary>
+          <p>标准修复通常在三到十分钟内完成，复杂上色与手工修补会安排在当日交付。所有文件加密传输，处理完成后按约定周期自动清除，未经授权不会用于任何展示或训练用途。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="band reveal">
+        <div class="band-grid">
+          <div>
+            <h2>现在就开始你的图片高清修复</h2>
+            <p>提交原图与用途说明，我们会先做一次免费诊断，告知可行性与推荐方案，确认后再进入正式修复流程。</p>
+            <div class="hero-actions" style="margin-bottom:0">
+              <button class="btn" id="openModal">提交修复需求</button>
+              <button class="btn ghost" id="copyLink">复制本页链接</button>
+            </div>
+          </div>
+          <div class="band-stats">
+            <div class="band-stat"><b>12 道</b><span>细节校验工序</span></div>
+            <div class="band-stat"><b>8K</b><span>最大输出规格</span></div>
+            <div class="band-stat"><b>98%</b><span>首次交付满意度</span></div>
+            <div class="band-stat"><b>24 小时</b><span>加急交付可选</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>图片高清修复</h4>
+        <p>专注影像重建与画质提升，提供老照片修复、黑白上色、人像增强与无损放大服务，让珍贵影像以清晰的状态被保存与分享。</p>
+      </div>
+      <div>
+        <h4>服务项目</h4>
+        <ul>
+          <li><a href="#capability">老照片修复</a></li>
+          <li><a href="#capability">黑白照片上色</a></li>
+          <li><a href="#capability">人像高清增强</a></li>
+          <li><a href="#capability">无损放大与去噪</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#cases">修复案例库</a></li>
+          <li><a href="#process">修复流程说明</a></li>
+          <li><a href="#compare">前后画质对比</a></li>
+          <li><a href="#faq">常见问题解答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与支持</h4>
+        <ul>
+          <li><a href="#contact">预约修复需求</a></li>
+          <li><a href="#contact">加急处理咨询</a></li>
+          <li><a href="#contact">批量图片处理</a></li>
+          <li><a href="#contact">版权与隐私说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 图片高清修复 · 保留所有权利</span>
+      <span>关键词：图片高清修复 / 老照片修复 / AI图片放大</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-bar">
+  <button class="icon-btn" id="toTop" aria-label="回到页面顶部" title="回到顶部">↑</button>
+  <button class="icon-btn" id="shareBtn" aria-label="分享本页" title="分享">⤴</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">提交图片高清修复需求</h3>
+    <p>填写基本信息，我们会依据原图情况给出修复建议与耗时预估。</p>
+    <form id="demandForm">
+      <label for="dName">称呼</label>
+      <input id="dName" name="name" type="text" placeholder="例如：张女士" autocomplete="name" required>
+      <label for="dType">修复类型</label>
+      <input id="dType" name="type" type="text" placeholder="例如：老照片上色 / 人像放大" required>
+      <label for="dDesc">照片情况描述</label>
+      <textarea id="dDesc" name="desc" placeholder="如：1980 年代全家福，有折痕和泛黄，希望放大到可冲印尺寸"></textarea>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="closeModal">取消</button>
+        <button class="btn" type="submit">提交需求</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primary-nav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  /* 案例筛选与搜索 */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#caseGrid .case'));
+  var searchInput = document.getElementById('caseSearch');
+  var filterNote = document.getElementById('filterNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catMatch = (currentFilter === 'all') || (card.dataset.cat === currentFilter);
+      var text = ((card.dataset.keywords || '') + ' ' + card.querySelector('h3').textContent + ' ' + card.querySelector('p').textContent).toLowerCase();
+      var qMatch = !q || text.indexOf(q) !== -1;
+      var show = catMatch && qMatch;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    var catName = currentFilter === 'all' ? '全部' : tabs.filter(function(t){return t.dataset.filter === currentFilter;})[0].textContent;
+    filterNote.textContent = '共 ' + cards.length + ' 个案例，当前显示' + catName + (q ? '，搜索“' + q + '”' : '') + '，匹配 ' + visible + ' 个。';
+    if(visible === 0){
+      filterNote.textContent = '未找到匹配“' + q + '”的案例，请尝试“老照片”“人像”“上色”等关键词。';
+    }
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-pressed','false'); });
+      tab.setAttribute('aria-pressed','true');
+      currentFilter = tab.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* 点赞 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var liked = likeBtn.getAttribute('aria-pressed') === 'true';
+      var num = parseInt(likeBtn.dataset.base, 10);
+      var span = likeBtn.querySelector('span');
+      if(liked){
+        likeBtn.setAttribute('aria-pressed','false');
+        likeBtn.classList.remove('liked');
+        span.textContent = num;
+      }else{
+        likeBtn.setAttribute('aria-pressed','true');
+        likeBtn.classList.add('liked');
+        span.textContent = num + 1;
+        showToast('已为这个修复案例点赞');
+      }
+    }
+  });
+
+  /* 收藏 */
+  var favStatus = document.getElementById('favStatus');
+  function updateFavStatus(){
+    var n = document.querySelectorAll('.fav-btn.faved').length;
+    favStatus.textContent = n > 0 ? '已收藏 ' + n + ' 个修复案例，可在需求提交时注明参考案例。' : '';
+  }
+  document.addEventListener('click', function(e){
+    var favBtn = e.target.closest('.fav-btn');
+    if(favBtn){
+      var on = favBtn.classList.toggle('faved');
+      favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      favBtn.textContent = on ? '★' : '☆';
+      showToast(on ? '已加入收藏' : '已取消收藏');
+      updateFavStatus();
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    }else{
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('页面链接已复制到剪贴板'); }
+    catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title:'图片高清修复', text:'老照片修复、人像增强与无损放大服务', url:location.href})
+        .catch(function(){});
+    }else{
+      showToast('请复制地址栏链接分享给需要的朋友');
+    }
+  });
+
+  /* 回到顶部 */
+  document.getElementById('toTop').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 需求弹窗 */
+  var mask = document.getElementById('modalMask');
+  var openModal = document.getElementById('openModal');
+  var closeModal = document.getElementById('closeModal');
+  function openM(){
+    mask.classList.add('open');
+    document.getElementById('dName').focus();
+  }
+  function closeM(){ mask.classList.remove('open'); }
+  openModal.addEventListener('click', openM);
+  closeModal.addEventListener('click', closeM);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeM(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && mask.classList.contains('open')) closeM(); });
+  document.getElementById('demandForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    closeM();
+    showToast('需求已提交，我们会尽快与你联系');
+    this.reset();
+  });
+
+  /* 滚动显现 */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* 导航高亮当前区域 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav#primary-nav a[href^="#"]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navLinks.forEach(function(a){ a.style.background=''; a.style.color=''; });
+          var link = navLinks.filter(function(a){ return a.getAttribute('href') === '#' + entry.target.id; })[0];
+          if(link && !link.classList.contains('nav-cta')){ link.style.background='var(--primary-light)'; link.style.color='var(--primary-dark)'; }
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ so.observe(s); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "图片高清修复",
+  "url": "https://example.com/",
+  "description": "图片高清修复品牌官网，提供老照片修复、黑白照片上色、人像高清增强、无损放大与去噪等服务。",
+  "foundingDate": "2018",
+  "areaServed": "CN",
+  "knowsAbout": ["图片高清修复","老照片修复","黑白照片上色","人像高清增强","AI图片放大","画质增强"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "availableLanguage": ["zh-CN"]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "图片高清修复",
+  "url": "https://example.com/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://example.com/#cases?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
